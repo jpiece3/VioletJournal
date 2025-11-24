@@ -1,4 +1,4 @@
-import { getUncachableNotionClient } from './notion-client';
+import { getUncachableNotionClient, getAccessToken } from './notion-client';
 
 const DATABASE_ID = 'a87ca04e-1ea8-479a-b94a-0b79b8966b1b';
 
@@ -42,8 +42,8 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
   const notion = await getUncachableNotionClient();
   
   try {
-    // Get the auth token from the client
-    const authToken = (notion as any).auth;
+    // Get the proper access token from Replit's connector
+    const authToken = await getAccessToken();
     
     // Call Notion API directly using fetch
     const apiResponse = await fetch(`https://api.notion.com/v1/databases/${DATABASE_ID}/query`, {
