@@ -1,7 +1,4 @@
 import session from 'express-session';
-import connectPgSimple from 'connect-pg-simple';
-import pkg from 'pg';
-const { Pool } = pkg;
 import { type Express, type Request, type Response, type NextFunction } from 'express';
 
 declare module 'express-session' {
@@ -14,7 +11,6 @@ export function setupPasswordProtection(app: Express) {
   // Validate required environment variables
   const SITE_PASSWORD = process.env.SITE_PASSWORD;
   const SESSION_SECRET = process.env.SESSION_SECRET;
-  const DATABASE_URL = process.env.DATABASE_URL;
   
   if (!SITE_PASSWORD) {
     throw new Error('SITE_PASSWORD environment variable must be set for production password protection. Please set it in the Secrets panel.');
@@ -24,30 +20,16 @@ export function setupPasswordProtection(app: Express) {
     throw new Error('SESSION_SECRET environment variable must be set for secure session management. Please set it in the Secrets panel.');
   }
 
-  if (!DATABASE_URL) {
-    throw new Error('DATABASE_URL environment variable must be set for session storage. Please ensure the database is configured.');
-  }
-
-  // Setup PostgreSQL session store with connection pool
-  const PgStore = connectPgSimple(session);
-  const pool = new Pool({
-    connectionString: DATABASE_URL
-  });
-
-  // Setup session middleware with PostgreSQL store
+  // Setup session middleware with cookie-based storage (no database required)
   app.use(session({
-    store: new PgStore({
-      pool,
-      tableName: 'session',
-      createTableIfMissing: true  // Let connect-pg-simple handle table creation
-    }),
     secret: SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: { 
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production'
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax'
     }
   }));
 
