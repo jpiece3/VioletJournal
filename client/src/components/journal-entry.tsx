@@ -47,7 +47,7 @@ export function JournalEntry({ entry, index }: JournalEntryProps) {
       <div className="space-y-3">
         <Link href={`/entry/${entry.id}`} data-testid={`link-entry-${entry.id}`}>
           <h2 
-            className="text-2xl sm:text-3xl font-serif text-foreground/90 font-medium leading-tight group-hover:text-primary transition-colors duration-300 cursor-pointer"
+            className="text-2xl sm:text-3xl font-serif text-primary font-medium leading-tight cursor-pointer relative inline-block watercolor-underline"
           >
             {entry.title}
           </h2>
