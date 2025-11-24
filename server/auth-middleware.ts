@@ -166,9 +166,9 @@ export function setupPasswordProtection(app: Express) {
     
     if (password === SITE_PASSWORD) {
       req.session.authenticated = true;
-      res.redirect('/');
+      return res.redirect('/');
     } else {
-      res.redirect('/login?error=1');
+      return res.redirect('/login?error=1');
     }
   });
 
