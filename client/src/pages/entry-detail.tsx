@@ -72,7 +72,7 @@ export default function EntryDetail() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.2, 0.65, 0.3, 0.9] }}
-          className="bg-white/90 backdrop-blur-sm rounded-xl p-8 sm:p-12 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.02)]"
+          className="bg-white backdrop-blur-sm rounded-xl p-8 sm:p-12 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.02)] border-2 border-[#C5BC9F]"
         >
           {/* Date */}
           <div className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-muted-foreground/80 uppercase font-sans mb-6">
@@ -83,7 +83,7 @@ export default function EntryDetail() {
           {/* Title */}
           <h1 
             data-testid="text-title"
-            className="text-3xl sm:text-4xl md:text-5xl font-serif text-foreground/90 font-medium leading-tight mb-8"
+            className="text-3xl sm:text-4xl md:text-5xl font-serif text-primary font-medium leading-tight mb-8"
           >
             {entry.title}
           </h1>
