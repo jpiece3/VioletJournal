@@ -32,28 +32,30 @@ export default function Home() {
 
         {/* Floating View Toggle - Glass-like at bottom right */}
         <div className="fixed bottom-6 right-6 z-50">
-          <div className="bg-white/40 backdrop-blur-md border border-white/50 p-1.5 rounded-full flex items-center shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:bg-white/60 transition-all duration-300 group">
+          <div className="bg-white/40 backdrop-blur-md border border-white/50 p-2 rounded-full flex items-center gap-1 shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:bg-white/60 transition-all duration-300 group">
             <button
+              data-testid="button-feed-view"
               onClick={() => setView("feed")}
-              className={`p-3 rounded-full transition-all duration-500 ${
+              className={`p-3.5 sm:p-3 rounded-full transition-all duration-500 touch-manipulation ${
                 view === "feed" 
                   ? "bg-white shadow-sm text-primary scale-100" 
                   : "text-muted-foreground/60 hover:text-primary/80 scale-90 hover:scale-100"
               }`}
               aria-label="Feed View"
             >
-              <LayoutList size={20} strokeWidth={1.5} />
+              <LayoutList size={22} strokeWidth={1.5} className="sm:w-5 sm:h-5" />
             </button>
             <button
+              data-testid="button-calendar-view"
               onClick={() => setView("calendar")}
-              className={`p-3 rounded-full transition-all duration-500 ${
+              className={`p-3.5 sm:p-3 rounded-full transition-all duration-500 touch-manipulation ${
                 view === "calendar" 
                   ? "bg-white shadow-sm text-primary scale-100" 
                   : "text-muted-foreground/60 hover:text-primary/80 scale-90 hover:scale-100"
               }`}
               aria-label="Calendar View"
             >
-              <CalendarDays size={20} strokeWidth={1.5} />
+              <CalendarDays size={22} strokeWidth={1.5} className="sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
