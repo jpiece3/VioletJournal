@@ -42,19 +42,33 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
   const notion = await getUncachableNotionClient();
   
   try {
-    // Use the request method directly to query the database
-    const response: any = await (notion as any).request({
-      path: `databases/${DATABASE_ID}/query`,
-      method: 'post',
-      body: {
+    // Get the auth token from the client
+    const authToken = (notion as any).auth;
+    
+    // Call Notion API directly using fetch
+    const apiResponse = await fetch(`https://api.notion.com/v1/databases/${DATABASE_ID}/query`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${authToken}`,
+        'Notion-Version': '2022-06-28',
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
         sorts: [
           {
             property: 'Date Added',
             direction: 'descending',
           },
         ],
-      },
+      }),
     });
+    
+    if (!apiResponse.ok) {
+      const errorData = await apiResponse.json();
+      throw new Error(`Notion API error: ${JSON.stringify(errorData)}`);
+    }
+    
+    const response: any = await apiResponse.json();
 
     const entries: NotionJournalEntry[] = await Promise.all(
       response.results.map(async (page: any) => {
