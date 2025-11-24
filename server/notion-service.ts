@@ -1,6 +1,6 @@
 import { getUncachableNotionClient } from './notion-client';
 
-const DATABASE_ID = 'a87ca04e1ea8479ab94a0b79b8966b1b';
+const DATABASE_ID = 'a87ca04e-1ea8-479a-b94a-0b79b8966b1b';
 
 export interface NotionJournalEntry {
   id: string;
@@ -42,14 +42,18 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
   const notion = await getUncachableNotionClient();
   
   try {
-    const response = await notion.dataSources.query({
-      data_source_id: DATABASE_ID,
-      sorts: [
-        {
-          property: 'Date',
-          direction: 'descending',
-        },
-      ],
+    // Use the request method directly to query the database
+    const response: any = await (notion as any).request({
+      path: `v1/databases/${DATABASE_ID}/query`,
+      method: 'POST',
+      body: {
+        sorts: [
+          {
+            property: 'Date',
+            direction: 'descending',
+          },
+        ],
+      },
     });
 
     const entries: NotionJournalEntry[] = await Promise.all(
