@@ -6,7 +6,7 @@ import express, { type Express, type Request } from "express";
 
 import runApp from "./app";
 
-export async function serveStatic(app: Express, server: Server) {
+export async function serveStatic(appInstance: Express, server: Server) {
   const distPath = path.resolve(import.meta.dirname, "public");
 
   if (!fs.existsSync(distPath)) {
@@ -15,10 +15,11 @@ export async function serveStatic(app: Express, server: Server) {
     );
   }
 
-  app.use(express.static(distPath));
+  // Serve static files - these are allowed through the auth middleware
+  appInstance.use(express.static(distPath));
 
   // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
+  appInstance.use("*", (_req, res) => {
     res.sendFile(path.resolve(distPath, "index.html"));
   });
 }
