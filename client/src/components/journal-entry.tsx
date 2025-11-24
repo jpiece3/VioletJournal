@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { format } from "date-fns";
+import { Link } from "wouter";
 import { JournalEntry as JournalEntryType } from "@/lib/mock-data";
 
 interface JournalEntryProps {
@@ -44,9 +45,13 @@ export function JournalEntry({ entry, index }: JournalEntryProps) {
 
       {/* Content */}
       <div className="space-y-3">
-        <h2 className="text-2xl sm:text-3xl font-serif text-foreground/90 font-medium leading-tight group-hover:text-primary transition-colors duration-300">
-          {entry.title}
-        </h2>
+        <Link href={`/entry/${entry.id}`} data-testid={`link-entry-${entry.id}`}>
+          <h2 
+            className="text-2xl sm:text-3xl font-serif text-foreground/90 font-medium leading-tight group-hover:text-primary transition-colors duration-300 cursor-pointer"
+          >
+            {entry.title}
+          </h2>
+        </Link>
         <p className="text-muted-foreground leading-relaxed font-sans text-base sm:text-lg font-light">
           {entry.excerpt}
         </p>
