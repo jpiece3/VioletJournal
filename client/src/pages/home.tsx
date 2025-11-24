@@ -15,7 +15,7 @@ export default function Home() {
         <img 
           src={floralBorder} 
           alt="" 
-          className="w-full h-full object-cover opacity-60 mix-blend-multiply max-w-[1600px] mx-auto"
+          className="w-full h-full object-fill opacity-60 mix-blend-multiply max-w-[1600px] mx-auto"
         />
       </div>
 
