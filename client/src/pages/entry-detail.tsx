@@ -72,7 +72,7 @@ export default function EntryDetail() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: [0.2, 0.65, 0.3, 0.9] }}
-          className="bg-white backdrop-blur-sm rounded-xl p-8 sm:p-12 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.02)] border-2 border-[#C5BC9F]"
+          className="bg-white backdrop-blur-sm rounded-xl p-8 sm:p-12 shadow-[0_4px_20px_-2px_rgba(0,0,0,0.02)] border-2 border-[#DED7BC]"
         >
           {/* Date */}
           <div className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-muted-foreground/80 uppercase font-sans mb-6">
