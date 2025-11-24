@@ -12,6 +12,32 @@ export interface NotionJournalEntry {
   imageUrl?: string;
 }
 
+async function getPageContent(notion: any, pageId: string): Promise<string> {
+  try {
+    const blocks = await notion.blocks.children.list({
+      block_id: pageId,
+    });
+    
+    // Extract text from all blocks
+    const contentParts: string[] = [];
+    
+    for (const block of blocks.results) {
+      const blockType = (block as any).type;
+      const blockData = (block as any)[blockType];
+      
+      if (blockData?.rich_text) {
+        const text = blockData.rich_text.map((rt: any) => rt.plain_text).join('');
+        if (text) contentParts.push(text);
+      }
+    }
+    
+    return contentParts.join('\n\n');
+  } catch (error) {
+    console.error('Error fetching page content:', error);
+    return '';
+  }
+}
+
 export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
   const notion = await getUncachableNotionClient();
   
@@ -26,47 +52,50 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
       ],
     });
 
-    const entries: NotionJournalEntry[] = response.results.map((page: any) => {
-      const properties = page.properties;
-      
-      // Extract title
-      const titleProperty = properties.Title || properties.Name || properties.title || properties.name;
-      const title = titleProperty?.title?.[0]?.plain_text || 'Untitled';
-      
-      // Extract date
-      const dateProperty = properties.Date || properties.date;
-      const date = dateProperty?.date?.start || new Date().toISOString().split('T')[0];
-      
-      // Extract excerpt
-      const excerptProperty = properties.Excerpt || properties.excerpt || properties.Description || properties.description;
-      const excerpt = excerptProperty?.rich_text?.[0]?.plain_text || '';
-      
-      // Extract content
-      const contentProperty = properties.Content || properties.content || properties.Body || properties.body;
-      const content = contentProperty?.rich_text?.[0]?.plain_text || excerpt;
-      
-      // Extract tags
-      const tagsProperty = properties.Tags || properties.tags || properties.Categories || properties.categories;
-      const tags = tagsProperty?.multi_select?.map((tag: any) => tag.name) || [];
-      
-      // Extract image URL
-      const imageProperty = properties.Image || properties.image || properties.Cover || properties.cover;
-      const imageUrl = imageProperty?.files?.[0]?.file?.url || 
-                      imageProperty?.files?.[0]?.external?.url ||
-                      page.cover?.external?.url ||
-                      page.cover?.file?.url ||
-                      undefined;
-      
-      return {
-        id: page.id,
-        title,
-        date,
-        excerpt,
-        content,
-        tags,
-        imageUrl,
-      };
-    });
+    const entries: NotionJournalEntry[] = await Promise.all(
+      response.results.map(async (page: any) => {
+        const properties = page.properties;
+        
+        // Extract title
+        const titleProperty = properties.Title || properties.Name || properties.title || properties.name;
+        const title = titleProperty?.title?.[0]?.plain_text || 'Untitled';
+        
+        // Extract date
+        const dateProperty = properties.Date || properties.date;
+        const date = dateProperty?.date?.start || new Date().toISOString().split('T')[0];
+        
+        // Extract excerpt from properties
+        const excerptProperty = properties.Excerpt || properties.excerpt || properties.Description || properties.description;
+        const excerptFromProperty = excerptProperty?.rich_text?.[0]?.plain_text || '';
+        
+        // Fetch the actual page content (body)
+        const pageContent = await getPageContent(notion, page.id);
+        const content = pageContent || excerptFromProperty;
+        const excerpt = excerptFromProperty || (pageContent ? pageContent.substring(0, 150) + '...' : '');
+        
+        // Extract tags
+        const tagsProperty = properties.Tags || properties.tags || properties.Categories || properties.categories;
+        const tags = tagsProperty?.multi_select?.map((tag: any) => tag.name) || [];
+        
+        // Extract image URL
+        const imageProperty = properties.Image || properties.image || properties.Cover || properties.cover;
+        const imageUrl = imageProperty?.files?.[0]?.file?.url || 
+                        imageProperty?.files?.[0]?.external?.url ||
+                        page.cover?.external?.url ||
+                        page.cover?.file?.url ||
+                        undefined;
+        
+        return {
+          id: page.id,
+          title,
+          date,
+          excerpt,
+          content,
+          tags,
+          imageUrl,
+        };
+      })
+    );
 
     return entries;
   } catch (error) {
@@ -92,10 +121,12 @@ export async function fetchJournalEntryById(id: string): Promise<NotionJournalEn
     const date = dateProperty?.date?.start || new Date().toISOString().split('T')[0];
     
     const excerptProperty = properties.Excerpt || properties.excerpt || properties.Description || properties.description;
-    const excerpt = excerptProperty?.rich_text?.[0]?.plain_text || '';
+    const excerptFromProperty = excerptProperty?.rich_text?.[0]?.plain_text || '';
     
-    const contentProperty = properties.Content || properties.content || properties.Body || properties.body;
-    const content = contentProperty?.rich_text?.[0]?.plain_text || excerpt;
+    // Fetch the actual page content (body)
+    const pageContent = await getPageContent(notion, page.id);
+    const content = pageContent || excerptFromProperty;
+    const excerpt = excerptFromProperty || (pageContent ? pageContent.substring(0, 150) + '...' : '');
     
     const tagsProperty = properties.Tags || properties.tags || properties.Categories || properties.categories;
     const tags = tagsProperty?.multi_select?.map((tag: any) => tag.name) || [];
