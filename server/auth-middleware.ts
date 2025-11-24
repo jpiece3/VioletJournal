@@ -20,6 +20,9 @@ export function setupPasswordProtection(app: Express) {
     throw new Error('SESSION_SECRET environment variable must be set for secure session management. Please set it in the Secrets panel.');
   }
 
+  // Trust proxy for proper secure cookie handling behind Replit's proxy
+  app.set('trust proxy', 1);
+
   // Setup session middleware with cookie-based storage (no database required)
   app.use(session({
     secret: SESSION_SECRET,
@@ -28,7 +31,7 @@ export function setupPasswordProtection(app: Express) {
     cookie: { 
       maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: 'auto', // Automatically use secure cookies on HTTPS
       sameSite: 'lax'
     }
   }));
