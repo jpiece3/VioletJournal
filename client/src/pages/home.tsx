@@ -19,46 +19,41 @@ export default function Home() {
         />
       </div>
 
-      <main className="relative z-10 pt-[180px] sm:pt-[220px]">
-        {/* Header with View Toggle - Frozen at top */}
-        <header className="fixed top-0 left-0 right-0 z-50 py-4 sm:py-6 text-center space-y-3 bg-background/90 backdrop-blur-md border-b border-primary/5 transition-all duration-300 shadow-sm">
-          <div className="space-y-1">
-            <h1 className="text-3xl sm:text-5xl font-serif text-foreground tracking-tight">
-              Violet
-            </h1>
-            <p className="text-muted-foreground italic font-serif text-sm sm:text-base">
-              A collection of small moments
-            </p>
-          </div>
-
-          {/* Subtle View Toggle */}
-          <div className="flex justify-center items-center gap-2">
-            <div className="bg-white/60 backdrop-blur-sm border border-primary/10 p-1 rounded-full flex items-center shadow-sm scale-90">
-              <button
-                onClick={() => setView("feed")}
-                className={`p-2 rounded-full transition-all duration-300 ${
-                  view === "feed" 
-                    ? "bg-primary/10 text-primary shadow-sm" 
-                    : "text-muted-foreground/60 hover:text-primary/60"
-                }`}
-                aria-label="Feed View"
-              >
-                <LayoutList size={18} strokeWidth={1.5} />
-              </button>
-              <button
-                onClick={() => setView("calendar")}
-                className={`p-2 rounded-full transition-all duration-300 ${
-                  view === "calendar" 
-                    ? "bg-primary/10 text-primary shadow-sm" 
-                    : "text-muted-foreground/60 hover:text-primary/60"
-                }`}
-                aria-label="Calendar View"
-              >
-                <CalendarDays size={18} strokeWidth={1.5} />
-              </button>
-            </div>
-          </div>
+      <main className="relative z-10 pt-[100px] sm:pt-[120px]">
+        {/* Header - Minimal & Compact */}
+        <header className="fixed top-0 left-0 right-0 z-40 py-4 text-center bg-background/80 backdrop-blur-sm border-b border-primary/5 transition-all duration-300">
+          <h1 className="text-2xl sm:text-3xl font-serif text-foreground tracking-tight">
+            Violet
+          </h1>
         </header>
+
+        {/* Floating View Toggle - Glass-like at bottom right */}
+        <div className="fixed bottom-6 right-6 z-50">
+          <div className="bg-white/40 backdrop-blur-md border border-white/50 p-1.5 rounded-full flex items-center shadow-[0_8px_30px_rgba(0,0,0,0.04)] hover:bg-white/60 transition-all duration-300 group">
+            <button
+              onClick={() => setView("feed")}
+              className={`p-3 rounded-full transition-all duration-500 ${
+                view === "feed" 
+                  ? "bg-white shadow-sm text-primary scale-100" 
+                  : "text-muted-foreground/60 hover:text-primary/80 scale-90 hover:scale-100"
+              }`}
+              aria-label="Feed View"
+            >
+              <LayoutList size={20} strokeWidth={1.5} />
+            </button>
+            <button
+              onClick={() => setView("calendar")}
+              className={`p-3 rounded-full transition-all duration-500 ${
+                view === "calendar" 
+                  ? "bg-white shadow-sm text-primary scale-100" 
+                  : "text-muted-foreground/60 hover:text-primary/80 scale-90 hover:scale-100"
+              }`}
+              aria-label="Calendar View"
+            >
+              <CalendarDays size={20} strokeWidth={1.5} />
+            </button>
+          </div>
+        </div>
 
         {/* Content Area with Transition */}
         <div className="min-h-[500px]">
