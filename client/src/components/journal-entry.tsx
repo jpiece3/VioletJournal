@@ -19,54 +19,46 @@ export function JournalEntry({ entry, index }: JournalEntryProps) {
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{
         duration: 0.8,
-        delay: index % 3 * 0.1, // Stagger effect based on index
-        ease: [0.2, 0.65, 0.3, 0.9], // Soft ease
+        delay: index % 3 * 0.1,
+        ease: [0.2, 0.65, 0.3, 0.9],
       }}
-      className="group relative flex flex-col gap-4 p-6 sm:p-8 bg-card hover:bg-white transition-colors duration-500 rounded-xl mb-12 sm:mb-20"
-      style={{
-        boxShadow: "0 4px 20px -2px rgba(0, 0, 0, 0.02)", // Very subtle shadow
-      }}
+      className="group relative flex flex-col gap-4 p-6 sm:p-8 transition-all duration-500 rounded-xl mb-12 sm:mb-16 border border-transparent hover:border-primary/10 hover:bg-white/40"
     >
-      {/* Hover Lift Effect Helper */}
-      <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-xl shadow-[0_8px_30px_rgba(0,0,0,0.04)] -z-10 pointer-events-none" />
-
-      {/* Date */}
-      <div className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-muted-foreground uppercase">
+      {/* Date - More subtle now */}
+      <div className="flex items-center gap-3 text-xs font-medium tracking-[0.15em] text-muted-foreground/80 uppercase font-sans">
         <span>{format(new Date(entry.date), "MMMM d, yyyy")}</span>
-        <span className="w-8 h-[1px] bg-border/60" />
       </div>
 
-      {/* Image */}
+      {/* Image - gentler blending */}
       {entry.imageUrl && (
-        <div className="relative w-full overflow-hidden rounded-lg aspect-[16/10] mt-2 mb-2">
+        <div className="relative w-full overflow-hidden rounded-sm aspect-[16/10] mt-1 mb-3 opacity-90 group-hover:opacity-100 transition-opacity duration-700">
           <motion.img
             src={entry.imageUrl}
             alt={entry.title}
-            className="object-cover w-full h-full transform transition-transform duration-1000 ease-out group-hover:scale-105"
+            className="object-cover w-full h-full grayscale-[10%] group-hover:grayscale-0 transition-all duration-1000 ease-out"
             loading="lazy"
           />
-          <div className="absolute inset-0 ring-1 ring-inset ring-black/5 rounded-lg pointer-events-none" />
         </div>
       )}
 
       {/* Content */}
       <div className="space-y-3">
-        <h2 className="text-2xl sm:text-3xl font-serif text-foreground/90 font-normal leading-tight">
+        <h2 className="text-2xl sm:text-3xl font-serif text-foreground/80 font-medium leading-tight group-hover:text-primary/80 transition-colors duration-300">
           {entry.title}
         </h2>
-        <p className="text-muted-foreground leading-relaxed font-sans text-base sm:text-lg font-light">
+        <p className="text-muted-foreground/90 leading-relaxed font-sans text-base sm:text-lg font-light">
           {entry.excerpt}
         </p>
       </div>
 
-      {/* Tags */}
-      <div className="flex flex-wrap gap-2 mt-4">
+      {/* Tags - minimal, no background until hover */}
+      <div className="flex flex-wrap gap-x-4 gap-y-2 mt-2">
         {entry.tags.map((tag) => (
           <span
             key={tag}
-            className="px-3 py-1 text-[11px] tracking-wider uppercase text-secondary-foreground/70 bg-secondary/50 rounded-full transition-colors hover:bg-secondary hover:text-secondary-foreground"
+            className="text-[10px] tracking-widest uppercase text-muted-foreground/60 group-hover:text-primary/60 transition-colors duration-300"
           >
-            {tag}
+            #{tag}
           </span>
         ))}
       </div>
