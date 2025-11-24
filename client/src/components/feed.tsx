@@ -61,16 +61,6 @@ export function Feed() {
 
   return (
     <div className="w-full max-w-2xl mx-auto px-6 sm:px-8">
-      {/* Feed Header */}
-      <header className="py-20 sm:py-32 text-center space-y-6">
-        <h1 className="text-5xl sm:text-7xl font-serif text-foreground tracking-tight">
-          Violet
-        </h1>
-        <p className="text-muted-foreground italic font-serif text-lg">
-          A collection of small moments
-        </p>
-      </header>
-
       {/* Entries List */}
       <div className="space-y-8">
         {entries.map((entry, index) => (
