@@ -87,10 +87,6 @@ export default function Home() {
           </AnimatePresence>
         </div>
       </main>
-      
-      <footer className="relative z-10 py-12 text-center text-sm text-muted-foreground/60 font-sans">
-        <p>&copy; {new Date().getFullYear()} Violet Journal</p>
-      </footer>
     </div>
   );
 }
