@@ -21,10 +21,13 @@ export default function Home() {
 
       <main className="relative z-10 pt-[100px] sm:pt-[120px]">
         {/* Header - Minimal & Compact */}
-        <header className="fixed top-0 left-0 right-0 z-40 py-4 text-center bg-background/80 backdrop-blur-sm border-b border-primary/5 transition-all duration-300">
+        <header className="fixed top-0 left-0 right-0 z-40 py-4 text-center bg-background/80 backdrop-blur-sm border-b border-primary/5 transition-all duration-300 space-y-1">
           <h1 className="text-2xl sm:text-3xl font-serif text-foreground tracking-tight">
             Violet
           </h1>
+          <p className="text-muted-foreground italic font-serif text-sm">
+            A collection of small moments
+          </p>
         </header>
 
         {/* Floating View Toggle - Glass-like at bottom right */}
