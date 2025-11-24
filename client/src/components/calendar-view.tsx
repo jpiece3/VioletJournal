@@ -1,23 +1,32 @@
 import { useState, useMemo } from "react";
 import { Calendar } from "@/components/ui/calendar";
-import { MOCK_ENTRIES, JournalEntry as JournalEntryType } from "@/lib/mock-data";
+import { JournalEntry as JournalEntryType } from "@/lib/mock-data";
+import { fetchEntries } from "@/lib/api";
 import { format, isSameDay, parseISO } from "date-fns";
 import { JournalEntry } from "./journal-entry";
 import { motion, AnimatePresence } from "framer-motion";
+import { useQuery } from "@tanstack/react-query";
 
 export function CalendarView() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   
+  // Fetch all entries from Notion
+  const { data: entries = [] } = useQuery({
+    queryKey: ['journal-entries'],
+    queryFn: fetchEntries,
+    staleTime: 1000 * 60 * 5,
+  });
+  
   // Get days that have entries
   const daysWithEntries = useMemo(() => {
-    return MOCK_ENTRIES.map(entry => parseISO(entry.date));
-  }, []);
+    return entries.map(entry => parseISO(entry.date));
+  }, [entries]);
 
   // Get entries for the selected date
   const selectedDayEntries = useMemo(() => {
     if (!date) return [];
-    return MOCK_ENTRIES.filter(entry => isSameDay(parseISO(entry.date), date));
-  }, [date]);
+    return entries.filter(entry => isSameDay(parseISO(entry.date), date));
+  }, [date, entries]);
 
   return (
     <div className="w-full max-w-4xl mx-auto px-6 flex flex-col md:flex-row gap-12 items-start justify-center min-h-[60vh]">
