@@ -44,12 +44,12 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
   try {
     // Use the request method directly to query the database
     const response: any = await (notion as any).request({
-      path: `v1/databases/${DATABASE_ID}/query`,
-      method: 'POST',
+      path: `databases/${DATABASE_ID}/query`,
+      method: 'post',
       body: {
         sorts: [
           {
-            property: 'Date',
+            property: 'Date Added',
             direction: 'descending',
           },
         ],
@@ -60,16 +60,16 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
       response.results.map(async (page: any) => {
         const properties = page.properties;
         
-        // Extract title
-        const titleProperty = properties.Title || properties.Name || properties.title || properties.name;
+        // Extract title - using exact property name from your database
+        const titleProperty = properties['Entry Title'];
         const title = titleProperty?.title?.[0]?.plain_text || 'Untitled';
         
-        // Extract date
-        const dateProperty = properties.Date || properties.date;
+        // Extract date - using exact property name from your database
+        const dateProperty = properties['Date Added'];
         const date = dateProperty?.date?.start || new Date().toISOString().split('T')[0];
         
-        // Extract excerpt from properties
-        const excerptProperty = properties.Excerpt || properties.excerpt || properties.Description || properties.description;
+        // Extract excerpt - using exact property name
+        const excerptProperty = properties['Excerpt'];
         const excerptFromProperty = excerptProperty?.rich_text?.[0]?.plain_text || '';
         
         // Fetch the actual page content (body)
@@ -77,12 +77,12 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
         const content = pageContent || excerptFromProperty;
         const excerpt = excerptFromProperty || (pageContent ? pageContent.substring(0, 150) + '...' : '');
         
-        // Extract tags
-        const tagsProperty = properties.Tags || properties.tags || properties.Categories || properties.categories;
+        // Extract tags - using exact property name
+        const tagsProperty = properties['Tags'];
         const tags = tagsProperty?.multi_select?.map((tag: any) => tag.name) || [];
         
-        // Extract image URL
-        const imageProperty = properties.Image || properties.image || properties.Cover || properties.cover;
+        // Extract image URL - using exact property name
+        const imageProperty = properties['Image'];
         const imageUrl = imageProperty?.files?.[0]?.file?.url || 
                         imageProperty?.files?.[0]?.external?.url ||
                         page.cover?.external?.url ||
@@ -118,13 +118,13 @@ export async function fetchJournalEntryById(id: string): Promise<NotionJournalEn
     
     const properties = (page as any).properties;
     
-    const titleProperty = properties.Title || properties.Name || properties.title || properties.name;
+    const titleProperty = properties['Entry Title'];
     const title = titleProperty?.title?.[0]?.plain_text || 'Untitled';
     
-    const dateProperty = properties.Date || properties.date;
+    const dateProperty = properties['Date Added'];
     const date = dateProperty?.date?.start || new Date().toISOString().split('T')[0];
     
-    const excerptProperty = properties.Excerpt || properties.excerpt || properties.Description || properties.description;
+    const excerptProperty = properties['Excerpt'];
     const excerptFromProperty = excerptProperty?.rich_text?.[0]?.plain_text || '';
     
     // Fetch the actual page content (body)
@@ -132,10 +132,10 @@ export async function fetchJournalEntryById(id: string): Promise<NotionJournalEn
     const content = pageContent || excerptFromProperty;
     const excerpt = excerptFromProperty || (pageContent ? pageContent.substring(0, 150) + '...' : '');
     
-    const tagsProperty = properties.Tags || properties.tags || properties.Categories || properties.categories;
+    const tagsProperty = properties['Tags'];
     const tags = tagsProperty?.multi_select?.map((tag: any) => tag.name) || [];
     
-    const imageProperty = properties.Image || properties.image || properties.Cover || properties.cover;
+    const imageProperty = properties['Image'];
     const imageUrl = imageProperty?.files?.[0]?.file?.url || 
                     imageProperty?.files?.[0]?.external?.url ||
                     (page as any).cover?.external?.url ||
