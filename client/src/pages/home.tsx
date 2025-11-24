@@ -19,21 +19,21 @@ export default function Home() {
         />
       </div>
 
-      <main className="relative z-10">
-        {/* Header with View Toggle */}
-        <header className="py-20 sm:py-32 text-center space-y-8">
-          <div className="space-y-6">
-            <h1 className="text-5xl sm:text-7xl font-serif text-foreground tracking-tight">
+      <main className="relative z-10 pt-[300px] sm:pt-[400px]">
+        {/* Header with View Toggle - Frozen at top */}
+        <header className="fixed top-0 left-0 right-0 z-50 py-8 sm:py-12 text-center space-y-6 bg-background/80 backdrop-blur-md border-b border-primary/5 transition-all duration-300">
+          <div className="space-y-4">
+            <h1 className="text-4xl sm:text-6xl font-serif text-foreground tracking-tight">
               Violet
             </h1>
-            <p className="text-muted-foreground italic font-serif text-lg">
+            <p className="text-muted-foreground italic font-serif text-base sm:text-lg">
               A collection of small moments
             </p>
           </div>
 
           {/* Subtle View Toggle */}
           <div className="flex justify-center items-center gap-2">
-            <div className="bg-white/40 backdrop-blur-sm border border-primary/10 p-1 rounded-full flex items-center shadow-sm">
+            <div className="bg-white/60 backdrop-blur-sm border border-primary/10 p-1 rounded-full flex items-center shadow-sm">
               <button
                 onClick={() => setView("feed")}
                 className={`p-2 rounded-full transition-all duration-300 ${
