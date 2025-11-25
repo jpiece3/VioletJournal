@@ -17,15 +17,22 @@ export function CalendarView() {
     staleTime: 1000 * 60 * 5,
   });
   
-  // Get days that have entries
+  // Get days that have entries (parse as local date, not UTC)
   const daysWithEntries = useMemo(() => {
-    return entries.map(entry => parseISO(entry.date));
+    return entries.map(entry => {
+      const [year, month, day] = entry.date.split('-').map(Number);
+      return new Date(year, month - 1, day);
+    });
   }, [entries]);
 
   // Get entries for the selected date
   const selectedDayEntries = useMemo(() => {
     if (!date) return [];
-    return entries.filter(entry => isSameDay(parseISO(entry.date), date));
+    return entries.filter(entry => {
+      const [year, month, day] = entry.date.split('-').map(Number);
+      const entryDate = new Date(year, month - 1, day);
+      return isSameDay(entryDate, date);
+    });
   }, [date, entries]);
 
   return (
