@@ -76,7 +76,11 @@ export default function EntryDetail() {
         >
           {/* Date */}
           <div className="flex items-center gap-2 text-xs font-medium tracking-[0.2em] text-muted-foreground/80 uppercase font-sans mb-6">
-            <span data-testid="text-date">{format(new Date(entry.date), "MMMM d, yyyy")}</span>
+            <span data-testid="text-date">{(() => {
+              const [year, month, day] = entry.date.split('-').map(Number);
+              const localDate = new Date(year, month - 1, day);
+              return format(localDate, "MMMM d, yyyy");
+            })()}</span>
             <span className="w-8 h-[1px] bg-border/60" />
           </div>
 
