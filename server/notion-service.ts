@@ -78,9 +78,19 @@ export async function fetchJournalEntries(): Promise<NotionJournalEntry[]> {
         const titleProperty = properties['Entry Title'];
         const title = titleProperty?.title?.[0]?.plain_text || 'Untitled';
         
-        // Extract date - using exact property name from your database
+        // Extract date - handle both date and created_time property types
         const dateProperty = properties['Date Added'];
-        const date = dateProperty?.date?.start || new Date().toISOString().split('T')[0];
+        let date: string;
+        if (dateProperty?.type === 'date' && dateProperty?.date?.start) {
+          // Date property type
+          date = dateProperty.date.start;
+        } else if (dateProperty?.type === 'created_time' && dateProperty?.created_time) {
+          // Created time property type - extract just the date part in UTC
+          date = dateProperty.created_time.split('T')[0];
+        } else {
+          // Fallback
+          date = new Date().toISOString().split('T')[0];
+        }
         
         // Extract excerpt - using exact property name
         const excerptProperty = properties['Excerpt'];
@@ -135,8 +145,19 @@ export async function fetchJournalEntryById(id: string): Promise<NotionJournalEn
     const titleProperty = properties['Entry Title'];
     const title = titleProperty?.title?.[0]?.plain_text || 'Untitled';
     
+    // Extract date - handle both date and created_time property types
     const dateProperty = properties['Date Added'];
-    const date = dateProperty?.date?.start || new Date().toISOString().split('T')[0];
+    let date: string;
+    if (dateProperty?.type === 'date' && dateProperty?.date?.start) {
+      // Date property type
+      date = dateProperty.date.start;
+    } else if (dateProperty?.type === 'created_time' && dateProperty?.created_time) {
+      // Created time property type - extract just the date part in UTC
+      date = dateProperty.created_time.split('T')[0];
+    } else {
+      // Fallback
+      date = new Date().toISOString().split('T')[0];
+    }
     
     const excerptProperty = properties['Excerpt'];
     const excerptFromProperty = excerptProperty?.rich_text?.[0]?.plain_text || '';
