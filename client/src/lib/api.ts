@@ -1,17 +1,38 @@
-import { JournalEntry } from "./mock-data";
+import { QueryClient, useQuery } from "@tanstack/react-query";
+import type { Entry, EntrySummary } from "@shared/types";
 
-export async function fetchEntries(): Promise<JournalEntry[]> {
-  const response = await fetch('/api/entries');
-  if (!response.ok) {
-    throw new Error('Failed to fetch entries');
+export const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: { staleTime: 5 * 60 * 1000, refetchOnWindowFocus: false, retry: 1 },
+  },
+});
+
+export class ApiError extends Error {
+  constructor(public status: number, message: string) {
+    super(message);
   }
-  return response.json();
 }
 
-export async function fetchEntryById(id: string): Promise<JournalEntry> {
-  const response = await fetch(`/api/entries/${id}`);
-  if (!response.ok) {
-    throw new Error('Failed to fetch entry');
+async function getJson<T>(url: string): Promise<T> {
+  const res = await fetch(url, { credentials: "same-origin" });
+  if (res.status === 401) {
+    // Signed out (or the password changed): back to the door, then here again.
+    window.location.href = `/login?next=${encodeURIComponent(location.pathname + location.search)}`;
+    throw new ApiError(401, "Please sign in.");
   }
-  return response.json();
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new ApiError(res.status, body.error ?? "Something went wrong.");
+  return body as T;
+}
+
+export function useEntries() {
+  return useQuery({ queryKey: ["entries"], queryFn: () => getJson<EntrySummary[]>("/api/entries") });
+}
+
+export function useEntry(id: string) {
+  return useQuery({
+    queryKey: ["entry", id],
+    queryFn: () => getJson<Entry>(`/api/entry?id=${encodeURIComponent(id)}`),
+    enabled: !!id,
+  });
 }

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#FDFBF7" />
+    <title>Violet</title>
+    <meta property="og:title" content="Violet" />
+    <meta property="og:description" content="A collection of small moments." />
+    <meta property="og:image" content="https://violetmae.xyz/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: #FDFBF7;
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        color: #4F4656;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+        position: relative;
+        isolation: isolate;
+      }
+      .frame {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: url("/floral-border.webp") center / 100% 100% no-repeat;
+        opacity: 0.6;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+      }
+      .card {
+        max-width: 380px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 3rem 2rem 2.5rem;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        text-align: center;
+      }
+      h1 { font-family: "Lora", Georgia, serif; font-weight: 500; font-size: 2.25rem; color: #4F4656; }
+      .tagline { font-family: "Lora", Georgia, serif; font-style: italic; color: #9A939F; margin: 0.4rem 0 2rem; font-size: 0.95rem; }
+      form { display: flex; flex-direction: column; gap: 0.85rem; }
+      input {
+        padding: 0.9rem 1rem;
+        border: 1px solid #E6E6FA;
+        border-radius: 0.6rem;
+        font: inherit;
+        font-size: 16px;
+        text-align: center;
+        outline: none;
+        background: #fff;
+        transition: border-color 0.3s, box-shadow 0.3s;
+      }
+      input:focus { border-color: #9370DB; box-shadow: 0 0 0 3px rgba(147, 112, 219, 0.15); }
+      button {
+        padding: 0.9rem 1rem;
+        background: #9370DB;
+        color: #fff;
+        border: none;
+        border-radius: 0.6rem;
+        font: inherit;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+      button:hover { background: #8060CB; }
+      .error { color: #B4466B; font-size: 0.875rem; margin-top: 1rem; display: none; }
+      .error.show { display: block; }
+    </style>
+  </head>
+  <body>
+    <div class="frame" aria-hidden="true"></div>
+    <main class="card">
+      <h1>Violet</h1>
+      <p class="tagline">A collection of small moments</p>
+      <form method="POST" action="/api/login">
+        <input type="password" name="password" placeholder="Password" aria-label="Password" required autofocus autocomplete="current-password" />
+        <input type="hidden" name="next" value="/" />
+        <button type="submit">Come in</button>
+      </form>
+      <p class="error" role="alert">That's not quite it. Try again?</p>
+    </main>
+    <script>
+      const params = new URLSearchParams(location.search);
+      document.querySelector('input[name="next"]').value = params.get("next") || "/";
+      if (params.get("error")) document.querySelector(".error").classList.add("show");
+    </script>
+  </body>
+</html>

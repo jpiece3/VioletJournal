@@ -1,7 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: hsl(40 27% 98%); /* #FDFBF7 Cream */
@@ -102,4 +99,111 @@
     background-position: 100% 50%;
     filter: blur(0.5px);
   }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Calendar (react-day-picker's own class names) */
+.violet-calendar {
+  position: relative;
+  font-family: var(--font-sans);
+}
+.violet-calendar .rdp-month_caption {
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  color: var(--color-foreground);
+}
+.violet-calendar .rdp-nav {
+  position: absolute;
+  inset: 0 0 auto 0;
+  display: flex;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+}
+.violet-calendar .rdp-button_previous,
+.violet-calendar .rdp-button_next {
+  display: inline-flex;
+  height: 2.5rem;
+  width: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--color-muted-foreground);
+  transition: background 0.2s, color 0.2s;
+}
+.violet-calendar .rdp-button_previous:hover,
+.violet-calendar .rdp-button_next:hover {
+  background: color-mix(in srgb, var(--color-secondary) 60%, transparent);
+  color: var(--color-primary);
+}
+.violet-calendar .rdp-button_previous:disabled,
+.violet-calendar .rdp-button_next:disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+.violet-calendar .rdp-chevron {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+.violet-calendar .rdp-month_grid {
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+}
+.violet-calendar .rdp-weekday {
+  height: 2rem;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-muted-foreground) 80%, transparent);
+}
+.violet-calendar .rdp-day {
+  padding: 2px;
+  text-align: center;
+}
+.violet-calendar .rdp-day_button {
+  position: relative;
+  height: 2.25rem;
+  width: 2.25rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  color: var(--color-foreground);
+  transition: background 0.2s, color 0.2s;
+}
+@media (min-width: 640px) {
+  .violet-calendar .rdp-day_button {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+}
+.violet-calendar .rdp-day_button:hover {
+  background: color-mix(in srgb, var(--color-secondary) 70%, transparent);
+}
+.violet-calendar .rdp-outside .rdp-day_button {
+  opacity: 0.35;
+}
+.violet-calendar .rdp-today .rdp-day_button {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 40%, transparent);
+}
+.violet-calendar .has-entry .rdp-day_button {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline wavy color-mix(in srgb, var(--color-primary) 30%, transparent);
+  text-underline-offset: 4px;
+}
+.violet-calendar .rdp-selected .rdp-day_button,
+.violet-calendar .rdp-selected .rdp-day_button:hover {
+  background: var(--color-primary);
+  color: white;
+  text-decoration-color: rgb(255 255 255 / 0.5);
 }
